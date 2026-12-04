@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ulasan Transisi Efektif | IBDP Indonesian B HL</title>
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#172b4d;background:#f4f6fa}
+*{box-sizing:border-box}body{margin:0;padding:22px 14px}.wrap{max-width:850px;margin:auto}
+header,.panel{background:white;border:1px solid #e1e7f0;border-radius:16px;padding:24px;margin-bottom:16px;box-shadow:0 4px 16px #172b4d0a}
+h1{font-size:clamp(22px,4vw,30px);margin:0 0 6px;text-align:center}header p{text-align:center;margin:0;color:#52627a;font-weight:700}
+.goal{margin-top:20px;padding-top:15px;border-top:1px solid #e5eaf1;line-height:1.55}
+label{display:block;font-weight:700;margin:12px 0 6px}
+input[type=text]{width:100%;padding:12px;border:1px solid #bcc8d8;border-radius:9px;font-size:16px}
+button{border:0;border-radius:9px;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer}
+.primary{background:#175cd3;color:white}.secondary{background:#eaf0f8;color:#172b4d}
+button:disabled{opacity:.45;cursor:not-allowed}
+.progress{height:9px;background:#e8edf5;border-radius:20px;overflow:hidden;margin:12px 0}.bar{height:100%;background:#2870d8;width:0}
+.meta{display:flex;justify-content:space-between;color:#52627a;font-size:14px}
+.question{font-size:18px;line-height:1.5;font-weight:700;margin:18px 0}
+.sentence{background:#f5f7fb;border-left:4px solid #7c9ac8;padding:14px;border-radius:7px;line-height:1.6;margin:16px 0}
+.option{display:flex;gap:11px;align-items:flex-start;padding:13px;border:1px solid #d8e0eb;border-radius:10px;margin:9px 0;cursor:pointer;line-height:1.45}
+.option input{margin-top:3px;accent-color:#175cd3;transform:scale(1.15)}.option:has(input:checked){border-color:#175cd3;background:#eef4ff}
+.actions{display:flex;justify-content:flex-end;margin-top:18px}
+.notice{font-size:13px;color:#5a6880;line-height:1.5}
+.hidden{display:none!important}.score{font-size:42px;font-weight:800;color:#175cd3;text-align:center;margin:15px 0}
+.result-name{text-align:center;font-size:18px;font-weight:700}.result-note{background:#fff8e6;padding:14px;border-radius:9px;line-height:1.5;margin-top:18px}
+footer{text-align:center;color:#718096;font-size:12px;padding:12px}
+</style></head><body><div class="wrap">
+<header><h1>ULASAN TRANSISI EFEKTIF</h1><p>IBDP INDONESIAN B HL · YEAR 13</p>
+<div class="goal"><b>Tujuan Pembelajaran</b><br>Siswa mampu memahami fungsi berbagai kata dan ungkapan penghubung (transisi), mengidentifikasi hubungan antargagasan, serta menggunakannya secara tepat untuk menghasilkan tulisan yang runtut, logis, dan padu.</div></header>
+<section id="start" class="panel"><h2>Identitas Siswa</h2><p>Masukkan nama dan kelas sebelum memulai latihan.</p>
+<label for="studentName">Nama lengkap</label><input id="studentName" type="text" autocomplete="name" placeholder="Tulis nama lengkap">
+<label for="studentClass">Kelas</label><input id="studentClass" type="text" placeholder="Contoh: 13 HL">
+<p class="notice">Penting: Latihan dikerjakan satu kali. Setelah memilih jawaban dan menekan tombol “Kunci Jawaban & Lanjut”, jawaban tidak dapat diubah. Setelah selesai, jawaban tidak dapat ditinjau atau diperbaiki.</p>
+<button class="primary" id="begin">Mulai Latihan</button></section>
+<section id="quiz" class="panel hidden"><div class="meta"><span id="counter">Soal 1 dari 20</span><span id="answered">Terjawab: 0/20</span></div><div class="progress"><div class="bar" id="bar"></div></div>
+<div id="sentence" class="sentence hidden"></div><div id="prompt" class="question"></div><div id="options"></div>
+<div class="actions"><button class="primary" id="lock" disabled>Kunci Jawaban & Lanjut</button></div><p class="notice">Setelah dikunci, jawaban soal ini tidak dapat diubah. Anda tidak dapat kembali ke soal sebelumnya.</p></section>
+<section id="result" class="panel hidden"><h2 style="text-align:center">Hasil Latihan</h2><div class="result-name" id="resultName"></div><div class="score" id="score"></div><p style="text-align:center" id="scoreText"></p><div class="result-note">Jawaban telah dikunci. Anda tidak dapat melihat kembali, mengubah, atau memperbaiki jawaban setelah hasil akhir ditampilkan.</div></section>
+<footer>IBDP Indonesian B HL · Ulasan Transisi Efektif</footer></div>
+<script>
+const questions = [{"sentence": "“Rina gemar membaca novel dan menulis puisi.”", "prompt": "Apa fungsi kata <i>dan</i> dalam kalimat tersebut?", "options": ["Menunjukkan pertentangan antara dua gagasan.", "Menambahkan informasi berupa kegiatan lain.", "Menunjukkan hubungan sebab dan akibat.", "Mengurutkan dua peristiwa berdasarkan waktu."], "answer": "B"}, {"sentence": "“_____, kita harus menyiapkan semua bahan. Kemudian, kita mulai memasak bersama.”", "prompt": "Transisi yang paling tepat untuk melengkapi kalimat tersebut adalah ....", "options": ["Sebaliknya", "Misalnya", "Pertama-tama", "Oleh karena itu"], "answer": "C"}, {"sentence": "“Karena hujan turun sangat deras, pertandingan sepak bola ditunda.”", "prompt": "Apa fungsi kata <i>karena</i> dalam kalimat tersebut?", "options": ["Menunjukkan penyebab suatu kejadian.", "Menunjukkan perbandingan dua keadaan.", "Menambahkan informasi baru.", "Memberikan contoh suatu peristiwa."], "answer": "A"}, {"sentence": "“Banyak sumber energi terbarukan yang dapat dimanfaatkan, misalnya tenaga surya, angin, dan air.”", "prompt": "Apa fungsi kata <i>misalnya</i> dalam kalimat tersebut?", "options": ["Menegaskan suatu pendapat.", "Menunjukkan urutan kegiatan.", "Menunjukkan pertentangan.", "Memperkenalkan contoh konkret."], "answer": "D"}, {"sentence": "“Adi sudah berlatih setiap hari, tetapi ia belum berhasil memenangkan perlombaan.”", "prompt": "Apa fungsi kata <i>tetapi</i> dalam kalimat tersebut?", "options": ["Menunjukkan hubungan sebab-akibat.", "Menunjukkan pertentangan antara dua gagasan.", "Menambahkan informasi pendukung.", "Menunjukkan persamaan antara dua keadaan."], "answer": "B"}, {"sentence": "“Walaupun menghadapi berbagai kendala selama proses penelitian, para siswa tetap menyelesaikan laporan sesuai dengan jadwal yang telah ditentukan.”", "prompt": "Apa hubungan makna yang ditunjukkan oleh kata <i>walaupun</i>?", "options": ["Menunjukkan alasan yang menyebabkan penelitian dilakukan.", "Menjelaskan urutan tahapan dalam proses penelitian.", "Menunjukkan bahwa suatu keadaan tidak menghalangi terjadinya tindakan lain.", "Memperkenalkan contoh kendala yang dihadapi para siswa."], "answer": "C"}, {"sentence": "“Dibandingkan dengan tahun sebelumnya, jumlah pengunjung museum mengalami peningkatan yang cukup signifikan.”", "prompt": "Apa fungsi ungkapan <i>dibandingkan dengan</i> dalam kalimat tersebut?", "options": ["Menunjukkan perbandingan antara dua keadaan.", "Menunjukkan akibat dari suatu kebijakan.", "Menjelaskan urutan perubahan yang terjadi.", "Menegaskan informasi yang telah disampaikan."], "answer": "A"}, {"sentence": "“Tim pertama sedang melakukan wawancara dengan penduduk setempat. Sementara itu, tim kedua sedang mengumpulkan data mengenai kondisi lingkungan di sekitar kawasan tersebut.”", "prompt": "Apa fungsi ungkapan <i>sementara itu</i> dalam konteks tersebut?", "options": ["Menunjukkan pertentangan antara hasil kerja kedua tim.", "Menunjukkan hubungan sebab-akibat antara dua kegiatan.", "Menjelaskan kegiatan yang dilakukan setelah kegiatan pertama selesai.", "Memperkenalkan kegiatan lain yang berlangsung pada waktu bersamaan."], "answer": "D"}, {"sentence": "“Jalan utama sedang mengalami perbaikan sehingga arus kendaraan menjadi lebih padat. Oleh karena itu, pengendara disarankan menggunakan jalur alternatif.”", "prompt": "Apa fungsi ungkapan <i>oleh karena itu</i> dalam kalimat tersebut?", "options": ["Menunjukkan perbandingan antara dua kondisi.", "Menyatakan konsekuensi atau tindakan yang didasarkan pada keadaan sebelumnya.", "Memperkenalkan contoh dari permasalahan lalu lintas.", "Menunjukkan urutan kegiatan yang harus dilakukan."], "answer": "B"}, {"sentence": "“Yang terpenting, setiap anggota kelompok harus bertanggung jawab terhadap tugas yang telah diberikan agar proyek dapat diselesaikan dengan baik.”", "prompt": "Apa fungsi ungkapan <i>yang terpenting</i> dalam kalimat tersebut?", "options": ["Memperkenalkan informasi tambahan yang tidak berkaitan.", "Menunjukkan pengecualian terhadap suatu ketentuan.", "Menekankan gagasan yang dianggap paling utama.", "Membandingkan tanggung jawab setiap anggota kelompok."], "answer": "C"}, {"sentence": "“Sejak kawasan pesisir tersebut mengalami abrasi secara terus-menerus, sejumlah penduduk mulai memindahkan tempat tinggal mereka ke wilayah yang lebih aman.”", "prompt": "Apa fungsi kata <i>sejak</i> dalam konteks tersebut?", "options": ["Menjelaskan penyebab utama terjadinya abrasi.", "Membandingkan keadaan kawasan pesisir pada dua periode berbeda.", "Menunjukkan tahapan perpindahan penduduk.", "Menunjukkan titik awal waktu terjadinya suatu keadaan atau peristiwa."], "answer": "D"}, {"sentence": "“Para peneliti mengamati perilaku satwa liar sambil mencatat perubahan kondisi habitatnya selama penelitian berlangsung.”", "prompt": "Apa fungsi kata <i>sambil</i> dalam kalimat tersebut?", "options": ["Menunjukkan dua kegiatan yang berlangsung bersamaan.", "Menunjukkan bahwa kegiatan kedua merupakan akibat kegiatan pertama.", "Menjelaskan kegiatan yang dilakukan setelah pengamatan selesai.", "Menunjukkan pertentangan antara dua kegiatan penelitian."], "answer": "A"}, {"sentence": "“Ketimbang mempertahankan kebijakan yang terbukti tidak efektif, pemerintah sebaiknya mempertimbangkan pendekatan baru yang lebih sesuai dengan kebutuhan masyarakat.”", "prompt": "Apa fungsi kata <i>ketimbang</i> dalam kalimat tersebut?", "options": ["Menunjukkan pengecualian terhadap suatu kebijakan.", "Menyatakan pilihan dengan membandingkan dua tindakan yang berbeda.", "Menunjukkan urutan pelaksanaan suatu kebijakan.", "Menegaskan bahwa suatu kebijakan harus dipertahankan."], "answer": "B"}, {"sentence": "“Peserta diperbolehkan mengikuti kegiatan penelitian tersebut asalkan mereka telah memperoleh izin dari pihak sekolah.”", "prompt": "Apa hubungan makna yang ditunjukkan oleh kata <i>asalkan</i>?", "options": ["Menunjukkan akibat yang tidak dapat dihindari.", "Menyatakan pengecualian terhadap suatu peraturan.", "Menyatakan syarat yang harus dipenuhi agar suatu tindakan dapat dilakukan.", "Menunjukkan pertentangan antara dua ketentuan."], "answer": "C"}, {"sentence": "“Seluruh peserta diwajibkan mengikuti pengarahan sebelum kegiatan dimulai, kecuali mereka yang telah memperoleh izin khusus dari panitia.”", "prompt": "Apa fungsi kata <i>kecuali</i> dalam kalimat tersebut?", "options": ["Menunjukkan persamaan antara dua kelompok peserta.", "Menjelaskan penyebab adanya perbedaan ketentuan.", "Menunjukkan urutan pelaksanaan kegiatan.", "Menyatakan pengecualian terhadap ketentuan umum."], "answer": "D"}, {"sentence": "“Bukan hanya lembaga pendidikan, melainkan juga keluarga memiliki peran penting dalam membentuk karakter dan tanggung jawab sosial generasi muda.”", "prompt": "Apa fungsi pasangan ungkapan <i>bukan hanya ..., melainkan juga ...</i> dalam kalimat tersebut?", "options": ["Menunjukkan pertentangan antara dua lembaga yang memiliki kepentingan berbeda.", "Menambahkan dua unsur yang setara untuk memperluas informasi mengenai pihak yang berperan.", "Mengurutkan lembaga berdasarkan tingkat kepentingannya.", "Menunjukkan hubungan sebab-akibat antara pendidikan dan keluarga."], "answer": "B"}, {"sentence": "“Sebagaimana dijelaskan dalam laporan penelitian tersebut, perubahan pola konsumsi masyarakat turut memengaruhi peningkatan jumlah sampah plastik.”", "prompt": "Apa fungsi kata <i>sebagaimana</i> dalam kalimat tersebut?", "options": ["Memperkenalkan contoh konkret dari jenis sampah plastik.", "Menunjukkan akibat yang muncul dari perubahan pola konsumsi.", "Merujuk pada informasi atau penjelasan yang telah disampaikan dalam sumber sebelumnya.", "Menunjukkan perbandingan antara pola konsumsi masyarakat pada dua periode."], "answer": "C"}, {"sentence": "“Beberapa jenis penyakit dapat ditularkan melalui udara. Contohnya, tuberkulosis dapat menyebar ketika seseorang menghirup udara yang mengandung bakteri penyebab penyakit tersebut.”", "prompt": "Apa fungsi ungkapan <i>contohnya</i> dalam kalimat tersebut?", "options": ["Memperkenalkan contoh konkret untuk memperjelas pernyataan sebelumnya.", "Menunjukkan pertentangan antara dua jenis penyakit.", "Menjelaskan penyebab munculnya seluruh penyakit menular.", "Menegaskan bahwa semua penyakit ditularkan melalui udara."], "answer": "A"}, {"sentence": "", "prompt": "Manakah kalimat yang menggunakan kata penghubung secara tepat, baik dari segi struktur maupun hubungan makna antargagasan?", "options": ["Karena hasil penelitian belum lengkap, oleh karena itu laporan tersebut belum dapat diterbitkan.", "Walaupun jumlah peserta meningkat, oleh karena itu panitia tetap membatalkan seluruh kegiatan.", "Tim peneliti menunda publikasi laporan. Misalnya, seluruh data masih harus diverifikasi.", "Hasil penelitian belum sepenuhnya terverifikasi. Oleh karena itu, tim peneliti menunda publikasi laporan."], "answer": "D"}, {"sentence": "", "prompt": "Manakah kalimat yang menggunakan kata penghubung <i>namun</i> atau <i>tetapi</i> secara tepat sesuai dengan fungsi dan kaidah tanda baca bahasa Indonesia?", "options": ["Penelitian tersebut telah selesai, namun hasilnya belum diumumkan kepada masyarakat.", "Penelitian tersebut telah selesai. Tetapi, hasilnya belum diumumkan kepada masyarakat.", "Penelitian tersebut telah selesai. Namun, hasilnya belum diumumkan kepada masyarakat.", "Penelitian tersebut telah selesai, tetapi, hasilnya belum diumumkan kepada masyarakat."], "answer": "C"}];
+let name="", klass="", index=0, score=0, selected=null;
+const $=id=>document.getElementById(id);
+function show(id){["start","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+$("begin").addEventListener("click",()=>{
+ name=$("studentName").value.trim();klass=$("studentClass").value.trim();
+ if(!name||!klass){alert("Silakan isi nama dan kelas terlebih dahulu.");return;}
+ show("quiz");render();
+});
+function render(){
+ selected=null;const q=questions[index];
+ $("counter").textContent=`Soal ${index+1} dari ${questions.length}`;
+ $("answered").textContent=`Terjawab: ${index}/${questions.length}`;
+ $("bar").style.width=`${index/questions.length*100}%`;
+ $("sentence").innerHTML=q.sentence;$("sentence").classList.toggle("hidden",!q.sentence);
+ $("prompt").innerHTML=q.prompt;
+ $("options").innerHTML="";
+ q.options.forEach((o,i)=>{
+  const lab=document.createElement("label");lab.className="option";
+  const radio=document.createElement("input");radio.type="radio";radio.name="answer";radio.value="ABCD"[i];
+  radio.addEventListener("change",()=>{$("lock").disabled=false;selected=radio.value;});
+  const span=document.createElement("span");span.innerHTML=`<b>${"ABCD"[i]}.</b> ${o}`;
+  lab.append(radio,span);$("options").append(lab);
+ });
+ $("lock").disabled=true;$("lock").textContent=index===questions.length-1?"Kunci Jawaban & Lihat Skor":"Kunci Jawaban & Lanjut";
+}
+$("lock").addEventListener("click",()=>{
+ if(!selected)return;
+ if(selected===questions[index].answer)score++;
+ // Lock the selected response and advance without offering a back/review path.
+ index++;
+ if(index<questions.length)render();else finish();
+});
+function finish(){
+ show("result");$("resultName").textContent=`${name} · Kelas ${klass}`;
+ $("score").textContent=`${score} / ${questions.length}`;
+ const pct=Math.round(score/questions.length*100);
+ $("scoreText").textContent=`Nilai: ${pct}%`;
+ $("bar").style.width="100%";
+}
+</script></body></html>
