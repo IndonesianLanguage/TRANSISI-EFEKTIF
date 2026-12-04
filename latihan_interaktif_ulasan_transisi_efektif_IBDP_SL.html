@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ulasan Transisi Efektif | IBDP Indonesian B SL</title>
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#172b4d;background:#f3f6fb}
+*{box-sizing:border-box}body{margin:0;padding:22px 14px}.wrap{max-width:850px;margin:auto}
+header,.panel{background:#fff;border:1px solid #e0e7f0;border-radius:16px;padding:24px;margin-bottom:16px;box-shadow:0 4px 16px #172b4d0a}
+h1{font-size:clamp(22px,4vw,30px);margin:0 0 6px;text-align:center}header>p{text-align:center;margin:0;color:#52627a;font-weight:700}
+.goal{margin-top:18px;padding-top:14px;border-top:1px solid #e7edf4;line-height:1.6}
+h2{margin-top:0}.field{margin:14px 0}label.field-label{display:block;font-weight:700;margin-bottom:7px}
+input[type=text]{width:100%;padding:12px;border:1px solid #bcc8d8;border-radius:9px;font-size:16px}
+button{border:0;border-radius:9px;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer}
+.primary{background:#175cd3;color:white}.primary:disabled{opacity:.45;cursor:not-allowed}
+.notice{font-size:13px;color:#596980;line-height:1.55}
+.meta{display:flex;justify-content:space-between;gap:12px;color:#52627a;font-size:14px}
+.progress{height:9px;background:#e8edf5;border-radius:20px;overflow:hidden;margin:12px 0 18px}.bar{height:100%;background:#2870d8;width:0;transition:width .2s}
+.question{font-size:18px;line-height:1.5;font-weight:700;margin:18px 0}
+.sentence{background:#f5f7fb;border-left:4px solid #7c9ac8;padding:14px;border-radius:7px;line-height:1.65;margin:14px 0}
+.option{display:flex;gap:11px;align-items:flex-start;padding:13px;border:1px solid #d8e0eb;border-radius:10px;margin:9px 0;cursor:pointer;line-height:1.45}
+.option input{margin-top:3px;accent-color:#175cd3;transform:scale(1.15)}
+.option:has(input:checked){border-color:#175cd3;background:#eef4ff}
+.actions{display:flex;justify-content:flex-end;margin-top:18px}
+.hidden{display:none!important}.score{font-size:46px;font-weight:800;color:#175cd3;text-align:center;margin:16px 0}
+.result-name{text-align:center;font-size:19px;font-weight:700;line-height:1.5}
+.result-card{background:#f5f8fd;border-radius:12px;padding:18px;margin-top:18px}
+footer{text-align:center;color:#718096;font-size:12px;padding:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>ULASAN TRANSISI EFEKTIF</h1>
+<p>IBDP INDONESIAN B · STANDARD LEVEL (SL)</p>
+<div class="goal"><b>Tujuan Pembelajaran</b><br>Siswa mampu memahami fungsi kata dan ungkapan penghubung (transisi), mengenali hubungan antara dua gagasan, serta menggunakannya untuk membuat tulisan yang jelas, runtut, dan mudah dipahami.</div>
+</header>
+
+<section id="start" class="panel">
+<h2>Identitas Siswa</h2>
+<p>Masukkan nama dan kelas sebelum memulai latihan.</p>
+<div class="field"><label class="field-label" for="studentName">Nama lengkap</label><input id="studentName" type="text" autocomplete="name" placeholder="Tulis nama lengkap"></div>
+<div class="field"><label class="field-label" for="studentClass">Kelas</label><input id="studentClass" type="text" placeholder="Contoh: 12 SL"></div>
+<p class="notice"><b>Catatan penting:</b> Latihan hanya dapat dikerjakan satu kali dalam satu sesi. Setelah memilih jawaban dan menekan tombol “Kunci Jawaban & Lanjut”, jawaban tidak dapat diubah. Siswa tidak dapat kembali ke soal sebelumnya atau meninjau jawaban setelah latihan selesai.</p>
+<button class="primary" id="begin">Mulai Latihan</button>
+</section>
+
+<section id="quiz" class="panel hidden">
+<div class="meta"><span id="counter">Soal 1 dari 15</span><span id="answered">Terjawab: 0/15</span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div id="sentence" class="sentence"></div>
+<div id="prompt" class="question"></div>
+<div id="options"></div>
+<div class="actions"><button class="primary" id="lock" disabled>Kunci Jawaban & Lanjut</button></div>
+<p class="notice">Setelah jawaban dikunci, Anda tidak dapat mengubahnya atau kembali ke soal sebelumnya.</p>
+</section>
+
+<section id="result" class="panel hidden">
+<h2 style="text-align:center">Hasil Latihan</h2>
+<div class="result-name" id="resultName"></div>
+<div class="result-card">
+<div class="score" id="score"></div>
+<p style="text-align:center;font-weight:700;margin-bottom:5px" id="scoreText"></p>
+<p class="notice" style="text-align:center;margin-bottom:0">Latihan telah selesai. Jawaban tidak dapat ditinjau, diubah, atau diperbaiki.</p>
+</div>
+</section>
+<footer>IBDP Indonesian B SL · Ulasan Transisi Efektif</footer>
+</div>
+
+<script>
+const questions = [{"sentence": "“Rina suka membaca buku dan menulis cerita.”", "prompt": "Apa fungsi kata <i>dan</i> dalam kalimat tersebut?", "options": ["Menunjukkan dua hal yang bertentangan.", "Menambahkan kegiatan lain.", "Menunjukkan alasan.", "Menunjukkan urutan waktu."], "answer": "B"}, {"sentence": "“_____, siapkan semua bahan. Setelah itu, kita mulai memasak.”", "prompt": "Kata penghubung yang paling tepat untuk melengkapi kalimat tersebut adalah ....", "options": ["Sebaliknya", "Misalnya", "Pertama-tama", "Karena itu"], "answer": "C"}, {"sentence": "“Karena hujan turun deras, pertandingan sepak bola dibatalkan.”", "prompt": "Apa fungsi kata <i>karena</i> dalam kalimat tersebut?", "options": ["Menunjukkan alasan atau penyebab.", "Menunjukkan perbandingan.", "Menambahkan contoh.", "Menunjukkan urutan kegiatan."], "answer": "A"}, {"sentence": "“Ada banyak buah yang mengandung vitamin, misalnya jeruk, apel, dan pepaya.”", "prompt": "Apa fungsi kata <i>misalnya</i>?", "options": ["Menunjukkan pendapat.", "Menunjukkan urutan.", "Menunjukkan pertentangan.", "Memberikan contoh."], "answer": "D"}, {"sentence": "“Dina sudah belajar dengan rajin, tetapi nilainya belum meningkat.”", "prompt": "Apa fungsi kata <i>tetapi</i>?", "options": ["Menunjukkan alasan.", "Menunjukkan dua gagasan yang berbeda atau bertentangan.", "Menambahkan contoh.", "Menunjukkan persamaan."], "answer": "B"}, {"sentence": "“Walaupun hujan turun, para siswa tetap datang ke sekolah.”", "prompt": "Apa hubungan makna yang ditunjukkan oleh kata <i>walaupun</i>?", "options": ["Menunjukkan alasan siswa datang ke sekolah.", "Menunjukkan urutan kegiatan.", "Menunjukkan bahwa hujan tidak menghalangi siswa datang ke sekolah.", "Memberikan contoh cuaca."], "answer": "C"}, {"sentence": "“Dibandingkan dengan tahun lalu, jumlah siswa yang mengikuti klub musik tahun ini lebih banyak.”", "prompt": "Apa fungsi ungkapan <i>dibandingkan dengan</i>?", "options": ["Menunjukkan perbandingan.", "Menunjukkan akibat.", "Menunjukkan urutan waktu.", "Menegaskan pendapat."], "answer": "A"}, {"sentence": "“Kelompok pertama sedang membuat poster. Sementara itu, kelompok kedua sedang menyiapkan presentasi.”", "prompt": "Apa fungsi ungkapan <i>sementara itu</i>?", "options": ["Menunjukkan pertentangan.", "Menunjukkan alasan.", "Menunjukkan kegiatan yang dilakukan setelah kegiatan pertama selesai.", "Menunjukkan dua kegiatan yang berlangsung pada waktu yang sama."], "answer": "D"}, {"sentence": "“Jalan di depan sekolah sedang diperbaiki. Oleh karena itu, siswa harus menggunakan pintu masuk yang lain.”", "prompt": "Apa fungsi ungkapan <i>oleh karena itu</i>?", "options": ["Menunjukkan perbandingan.", "Menunjukkan akibat atau tindakan karena keadaan sebelumnya.", "Memberikan contoh.", "Menunjukkan urutan kegiatan."], "answer": "B"}, {"sentence": "“Yang paling penting, kita harus menjaga kebersihan kelas.”", "prompt": "Apa fungsi ungkapan <i>yang paling penting</i>?", "options": ["Menambahkan informasi yang tidak berkaitan.", "Menunjukkan pengecualian.", "Menekankan hal yang utama.", "Membandingkan dua hal."], "answer": "C"}, {"sentence": "“Sejak pindah ke kota ini, Rani belajar naik bus ke sekolah.”", "prompt": "Apa fungsi kata <i>sejak</i>?", "options": ["Menunjukkan alasan.", "Menunjukkan perbandingan.", "Menunjukkan urutan kegiatan.", "Menunjukkan awal waktu suatu keadaan atau kegiatan."], "answer": "D"}, {"sentence": "“Ibu memasak sambil mendengarkan radio.”", "prompt": "Apa fungsi kata <i>sambil</i>?", "options": ["Menunjukkan dua kegiatan yang dilakukan pada waktu yang sama.", "Menunjukkan akibat dari suatu kegiatan.", "Menunjukkan kegiatan berikutnya.", "Menunjukkan pertentangan."], "answer": "A"}, {"sentence": "“Daripada naik mobil, kami memilih naik kereta karena perjalanan dengan kereta lebih cepat.”", "prompt": "Apa fungsi kata <i>daripada</i> dalam kalimat tersebut?", "options": ["Menunjukkan pengecualian.", "Membandingkan dua pilihan.", "Menunjukkan urutan kegiatan.", "Menunjukkan alasan."], "answer": "B"}, {"sentence": "“Kamu boleh ikut kegiatan itu jika sudah mendapat izin dari orang tua.”", "prompt": "Apa fungsi kata <i>jika</i>?", "options": ["Menunjukkan akibat.", "Menunjukkan pertentangan.", "Menunjukkan syarat.", "Menunjukkan contoh."], "answer": "C"}, {"sentence": "“Semua siswa harus membawa buku pelajaran sendiri, kecuali siswa yang sudah meminjam buku pelajaran tersebut dari perpustakaan.”", "prompt": "Apa fungsi kata <i>kecuali</i>?", "options": ["Menunjukkan persamaan.", "Menunjukkan alasan.", "Menunjukkan urutan.", "Menunjukkan pengecualian."], "answer": "D"}];
+let studentName="", studentClass="", current=0, totalCorrect=0, selectedAnswer=null;
+const el=id=>document.getElementById(id);
+function showSection(id){["start","quiz","result"].forEach(section=>el(section).classList.toggle("hidden",section!==id));}
+
+el("begin").addEventListener("click",()=>{
+ studentName=el("studentName").value.trim();
+ studentClass=el("studentClass").value.trim();
+ if(!studentName||!studentClass){alert("Silakan isi nama dan kelas terlebih dahulu.");return;}
+ showSection("quiz");
+ renderQuestion();
+});
+
+function renderQuestion(){
+ selectedAnswer=null;
+ const q=questions[current];
+ el("counter").textContent=`Soal ${current+1} dari ${questions.length}`;
+ el("answered").textContent=`Terjawab: ${current} dari ${questions.length}`;
+ el("bar").style.width=`${current/questions.length*100}%`;
+ el("sentence").innerHTML=q.sentence;
+ el("prompt").innerHTML=q.prompt;
+ el("options").innerHTML="";
+ q.options.forEach((option,index)=>{
+   const label=document.createElement("label");
+   label.className="option";
+   const radio=document.createElement("input");
+   radio.type="radio";radio.name="answer";radio.value="ABCD"[index];
+   radio.addEventListener("change",()=>{selectedAnswer=radio.value;el("lock").disabled=false;});
+   const text=document.createElement("span");
+   text.innerHTML=`<b>${"ABCD"[index]}.</b> ${option}`;
+   label.append(radio,text);el("options").append(label);
+ });
+ el("lock").disabled=true;
+ el("lock").textContent=current===questions.length-1?"Kunci Jawaban & Lihat Skor":"Kunci Jawaban & Lanjut";
+}
+
+el("lock").addEventListener("click",()=>{
+ if(selectedAnswer===null)return;
+ if(selectedAnswer===questions[current].answer)totalCorrect++;
+ current++;
+ if(current<questions.length){renderQuestion();}
+ else{showResult();}
+});
+
+function showResult(){
+ showSection("result");
+ el("resultName").textContent=`${studentName} · Kelas ${studentClass}`;
+ el("score").textContent=`${totalCorrect} / ${questions.length}`;
+ const percentage=Math.round(totalCorrect/questions.length*100);
+ el("scoreText").textContent=`Nilai: ${percentage}%`;
+ el("bar").style.width="100%";
+}
+</script>
+</body>
+</html>
